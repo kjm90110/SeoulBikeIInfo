@@ -43,18 +43,24 @@ async function bikeInfoApiParsing(infoApiUrl) {
 }
 
 function makeMarker(map, positions) {
-  const imageSrc =
-    "https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/markerStar.png";
+  // const imageSrc =
+  //   "https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/markerStar.png";
 
+  const redMarkerSrc = 'redmarker.png'
+  const greenMarkerSrc = 'greenmarker.png'
   for (let i = 0; i < positions.length; i++) {
     const imageSize = new kakao.maps.Size(24, 35);
-    const markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize);
+    // const markerImage = new kakao.maps.MarkerImage(imageSrc, imageSize);
+    const redMarkerImage = new kakao.maps.MarkerImage(redMarkerSrc, imageSize);
+    const greenMarkerImage = new kakao.maps.MarkerImage(greenMarkerSrc, imageSize);
+
+    let parkingCnt = parseInt(datasForInfoWindow[i].parkingBikeTotCnt)
 
     // 마커 생성
     let marker = new kakao.maps.Marker({
       map: map,
       position: positions[i].latlng,
-      image: markerImage,
+      image: parkingCnt >= 5 ? greenMarkerImage : redMarkerImage
     });
 
     marker.setMap(map);
